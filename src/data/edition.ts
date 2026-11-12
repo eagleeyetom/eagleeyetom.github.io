@@ -35,11 +35,11 @@ export const edition = {
   start: '2026-11-13T10:00:00+01:00',
   end: '2026-11-18T22:00:00+01:00',
 
-  // MASSKA Online starts on 20 November 2026 at midnight (Polish time), after the live days: from then
+  // MASSKA Online starts on 19 November 2026 at midnight (Polish time), after the live days: from then
   // on the "watch online" buttons show (see BaseLayout) and the pages give this date
   online: {
-    start: '2026-11-20T00:00:00+01:00',
-    dateLabel: { pl: 'od 20 listopada 2026', en: 'from 20 November 2026' },
+    start: '2026-11-19T00:00:00+01:00',
+    dateLabel: { pl: 'od 19 listopada 2026', en: 'from 19 November 2026' },
   },
   // The festival days, one per programme day, and where each takes place
   days: [

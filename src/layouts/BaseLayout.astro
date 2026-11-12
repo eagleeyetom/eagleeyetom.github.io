@@ -3,7 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { edition } from '../data/edition';
-import { performanceEvents } from '../data/program';
+import { performanceEvents, freeOffer } from '../data/program';
 import { assetVersion } from '../data/build';
 // Self-hosted fonts (no request to Google Fonts): Oswald for headings, Inter for text
 import '@fontsource-variable/oswald/wght.css';
@@ -17,6 +17,8 @@ interface Props {
   isTheatre?: boolean;
   activeTheatreId?: string;
   translationUrl?: string;
+  /** The ensemble of an ensemble's page: the performing group of its event */
+  performer?: string;
   redirectToPreferredLanguage?: boolean;
 }
 
@@ -28,6 +30,7 @@ const {
   isTheatre = false,
   activeTheatreId,
   translationUrl,
+  performer,
   redirectToPreferredLanguage = true,
 } = Astro.props;
 
@@ -105,11 +108,23 @@ const festivalName = isPl
   ? `${edition.numeral} Jubileuszowy Międzynarodowy Przegląd Teatralny MASSKA ${edition.year}`
   : `${edition.numeral} MASSKA Anniversary International Theatre Review ${edition.year}`;
 const festivalUrl = `${siteUrl}${isPl ? '/pl/' : '/en/'}`;
+const organizer = {
+  "@type": "Organization",
+  "name": "Stowarzyszenie Na Drodze Ekspresji",
+  "url": "https://ekspresja.org"
+};
 // One entry per festival day (13 November, then 15-18 November), each at its own venue
 const subEvents = edition.datesConfirmed
   ? edition.days.map((day, i) => ({
       "@type": "Event",
       "name": `${festivalName} · ${day.date}`,
+      "description": isPl
+        ? `Dzień festiwalu ${festivalName}: ${day.venue.name}, ${day.venue.city}.`
+        : `A day of ${festivalName}: ${day.venue.name}, ${day.venue.city}.`,
+      "image": `${siteUrl}/assets/img/og-masska-2026.jpg`,
+      "organizer": organizer,
+      "isAccessibleForFree": true,
+      "offers": freeOffer(festivalUrl),
       "startDate": edition.schedule[i].start,
       "endDate": edition.schedule[i].end,
       "eventStatus": "https://schema.org/EventScheduled",
@@ -117,16 +132,26 @@ const subEvents = edition.datesConfirmed
       "location": place(day.venue)
     }))
   : [];
+// The festival as the parent event of an ensemble's performance: a complete event of its own
+const festivalRef = {
+  "@type": "Festival",
+  "name": festivalName,
+  "url": festivalUrl,
+  "description": isPl
+    ? `${festivalName}: ${edition.dateLabel.pl} w Sopocie, na żywo i online.`
+    : `${festivalName}: ${edition.dateLabel.en} in Sopot, live and online.`,
+  ...eventDates,
+  "location": eventLocation,
+  "image": `${siteUrl}/assets/img/og-masska-2026.jpg`,
+  "organizer": organizer,
+  "isAccessibleForFree": true,
+  "offers": freeOffer(festivalUrl)
+};
 // The event markup describes the festival itself, so only the pages about the festival carry it
 // (home pages and programme); an ensemble's page carries its own, the others none
 const describesFestival = ['/pl/', '/en/', '/pl/program.html', '/en/program.html'].includes(pathname);
 // The programme page lists every performance, so there the festival's parts are the performances themselves
 const isProgramme = pathname === '/pl/program.html' || pathname === '/en/program.html';
-const organizer = {
-  "@type": "Organization",
-  "name": "Stowarzyszenie Na Drodze Ekspresji",
-  "url": "https://ekspresja.org"
-};
 // The root index.html is the language chooser, so it is the x-default for both home pages
 const isHome = pathname === '/pl/' || pathname === '/en/';
 ---
@@ -203,12 +228,13 @@ const isHome = pathname === '/pl/' || pathname === '/en/';
     <link rel="stylesheet" href={`../assets/styles-mobile.css?v=${assetVersion}`}>
 
     <!-- Favicons -->
-    <link rel="icon" href="../assets/icons/favicon.ico?v=20261102" sizes="any">
-    <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png?v=20261102">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png?v=20261102">
-    <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/android-chrome-192x192.png?v=20261102">
-    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png?v=20261102">
-    <link rel="manifest" href="../assets/icons/site.webmanifest?v=20261102">
+    <link rel="icon" href="../assets/icons/favicon.ico?v=20261113" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png?v=20261113">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png?v=20261113">
+    <link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/favicon-48x48.png?v=20261113">
+    <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/android-chrome-192x192.png?v=20261113">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png?v=20261113">
+    <link rel="manifest" href="../assets/icons/site.webmanifest?v=20261113">
     <meta name="theme-color" content="#111111">
 
     <!-- Canonical & hreflang alternates -->
@@ -250,7 +276,10 @@ const isHome = pathname === '/pl/' || pathname === '/en/';
         "location": eventLocation,
         "image": `${siteUrl}/assets/img/og-masska-2026.jpg`,
         "organizer": organizer,
-        "superEvent": { "@type": "Festival", "name": festivalName, "url": festivalUrl }
+        "isAccessibleForFree": true,
+        "offers": freeOffer(canonical),
+        ...(performer ? { "performer": { "@type": "PerformingGroup", "name": performer } } : {}),
+        "superEvent": festivalRef
       })} />
     ) : describesFestival ? (
       <script type="application/ld+json" set:html={JSON.stringify({
@@ -266,7 +295,9 @@ const isHome = pathname === '/pl/' || pathname === '/en/';
         "location": eventLocation,
         "subEvent": isProgramme ? performanceEvents(lang) : subEvents,
         "image": `${siteUrl}/assets/img/og-masska-2026.jpg`,
-        "organizer": organizer
+        "organizer": organizer,
+        "isAccessibleForFree": true,
+        "offers": freeOffer(canonical)
       })} />
     ) : null}
 </head>

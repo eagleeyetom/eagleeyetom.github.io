@@ -315,4 +315,35 @@ test('the programme pages list every entry of the programme, in both languages, 
   }
   const pl = pages.get(join(DIST, 'pl', 'program.html')).body;
   for (const text of ['Dziadek', 'Amatorzy', 'Mamuszki 14', 'Toż/samość', 'Kto szuka, też błądzi', 'W kolejce… ale po co?']) assert.ok(pl.includes(text), text);
+});
+
+test('every event of the structured data has a description, an image, an organizer and a free offer; the performances their performer', () => {
+  const EVENTS = ['Festival', 'Event', 'TheaterEvent', 'MusicEvent', 'ScreeningEvent'];
+  const bad = [];
+  const walk = (name, node, path) => {
+    if (Array.isArray(node)) return node.forEach((n, i) => walk(name, n, `${path}[${i}]`));
+    if (!node || typeof node !== 'object') return;
+    if (EVENTS.includes(node['@type'])) {
+      for (const field of ['description', 'image', 'organizer']) if (!node[field]) bad.push(`${name} ${path}: no ${field}`);
+      // admission is free of charge: an offer of price 0
+      if (node.offers?.price !== '0' || node.offers?.priceCurrency !== 'PLN' || !node.offers?.url || node.isAccessibleForFree !== true) bad.push(`${name} ${path}: no free offer`);
+      // performances (not the festival, its days, the film and the gala) say who performs
+      if (['TheaterEvent', 'MusicEvent'].includes(node['@type']) && !node.performer) bad.push(`${name} ${path}: no performer`);
+    }
+    for (const [key, value] of Object.entries(node)) walk(name, value, path ? `${path}.${key}` : key);
+  };
+  for (const page of pages.values()) {
+    for (const m of page.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) walk(page.name, JSON.parse(m[1]), '');
+  }
+  problems(bad);
+});
+
+test('the home and the programme pages say that admission is free, in both languages', () => {
+  const words = { pl: /Wstęp\s+wolny/, en: /Free admission/ };
+  const bad = [];
+  for (const [name, lang] of [['pl/index.html', 'pl'], ['pl/program.html', 'pl'], ['en/index.html', 'en'], ['en/program.html', 'en']]) {
+    const text = pages.get(join(DIST, ...name.split('/'))).body.replace(/<[^>]+>/g, ' ');
+    if (!words[lang].test(text)) bad.push(`${name}: no free admission`);
+  }
+  problems(bad);
 });

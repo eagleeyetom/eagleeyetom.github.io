@@ -14,6 +14,7 @@ const PAGES = [
   '/pl/dla-mediow.html', '/en/press.html',
   '/pl/teatr-baltazar.html', '/en/baltazar.html',
   '/pl/nca-armenia.html', '/en/nca-armenia.html',
+  '/pl/teatro-estudio-87.html', '/en/teatro-estudio-87.html',
 ];
 
 const langOf = (url) => (url.startsWith('/en/') ? 'en' : 'pl');
@@ -230,16 +231,16 @@ test.describe('"watch online" buttons', () => {
 
   test('are hidden until MASSKA Online starts, also through the festival days', async ({ page }) => {
     await visitor(page);
-    await page.clock.setFixedTime(new Date('2026-11-19T23:59:00+01:00'));
+    await page.clock.setFixedTime(new Date('2026-11-18T23:59:00+01:00'));
     await page.goto('/pl/index.html');
     expect(await gated(page).count()).toBeGreaterThanOrEqual(3); // header, hero, card, footer
     expect(await shown(page)).not.toContain(true);
     await expect(page.locator('html')).not.toHaveClass(/online-live/);
   });
 
-  test('show from 20 November 2026, 0:00 on', async ({ page }) => {
+  test('show from 19 November 2026, 0:00 on', async ({ page }) => {
     await visitor(page);
-    await page.clock.setFixedTime(new Date('2026-11-20T00:00:30+01:00'));
+    await page.clock.setFixedTime(new Date('2026-11-19T00:00:30+01:00'));
     await page.goto('/pl/index.html');
     expect(await shown(page)).not.toContain(false);
     await expect(page.locator('.hero-actions').getByRole('link', { name: 'Oglądaj online' })).toBeVisible();
@@ -304,11 +305,15 @@ test.describe('"watch online" buttons', () => {
 });
 
 test.describe('online stage', () => {
-  test('lists the performances; the region filter only appears with more than one region', async ({ page }) => {
+  test('lists the performances and filters them by region', async ({ page }) => {
     await visitor(page);
     await page.goto('/pl/online.html');
-    await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(2);
-    await expect(page.locator('[data-stage-filter]')).toHaveCount(0);
+    await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(3);
+    await expect(page.locator('[data-stage-filter]')).toHaveCount(1);
+    await page.locator('[data-stage-filter] [data-region="americas"]').click();
+    await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(1);
+    await page.locator('[data-stage-filter] [data-region="all"]').click();
+    await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(3);
   });
 
   test('the performances start high on the page', async ({ page }) => {
@@ -329,7 +334,7 @@ test.describe('online stage', () => {
     await visitor(page);
     await page.goto('/pl/online.html');
     // the online stage and the ensembles coming to Sopot
-    await expect(page.getByRole('img', { name: /Kraje uczestniczące:.*Armenia.*Węgry.*Polska.*Kolumbia/ })).toBeVisible();
+    await expect(page.getByRole('img', { name: /Kraje uczestniczące:.*Armenia.*Kolumbia.*Węgry.*Polska/ })).toBeVisible();
     await expect(page.locator('.flag-wall li')).toHaveText(['Armenia', 'Kolumbia', 'Polska', 'Węgry']);
   });
 });

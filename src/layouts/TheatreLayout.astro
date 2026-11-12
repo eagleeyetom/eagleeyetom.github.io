@@ -78,15 +78,23 @@ function getTheatreUrl(entry: any) {
   const tSlug = entry.id.split('/').pop();
   return tLang === 'pl' ? `/pl/${tSlug}.html` : `/en/${tSlug}.html`;
 }
+
+const fullTitle = `${frontmatter.name} · ${frontmatter.showTitle} · MASSKA`;
+const pageTitle = fullTitle.length <= 70 ? fullTitle : `${frontmatter.name} · MASSKA ${edition.year}`;
+
+const fullDesc = `${frontmatter.name} (${frontmatter.city}) · ${isPl ? "spektakl" : "performance"} "${frontmatter.showTitle}" · ${frontmatter.genre} · MASSKA ${edition.year}`;
+const shortDesc = `${frontmatter.name} (${frontmatter.country}) · ${isPl ? "spektakl" : "performance"} "${frontmatter.showTitle}" · MASSKA ${edition.year}`;
+const pageDescription = fullDesc.length <= 165 ? fullDesc : shortDesc;
 ---
 
 <BaseLayout
-  title={`${frontmatter.name} · ${frontmatter.showTitle} · MASSKA`}
-  description={`${frontmatter.name} (${frontmatter.city}) · ${isPl ? "spektakl" : "performance"} "${frontmatter.showTitle}" · ${frontmatter.genre} · MASSKA ${edition.year}`}
+  title={pageTitle}
+  description={pageDescription}
   lang={lang}
   isTheatre={true}
   activeTheatreId={frontmatter.id}
   translationUrl={translationUrl}
+  performer={frontmatter.name}
 >
     <!-- The stage: what it is, and the recording next to it -->
     <section class="page-section show-stage" data-tone="dark" aria-labelledby="show-title">

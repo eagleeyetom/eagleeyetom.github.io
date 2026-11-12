@@ -15,6 +15,8 @@ const t = isPl
       lead: 'Od ćwierć wieku Masska zbiera na jednej scenie teatry z Polski i z zagranicy. Na jubileusz zapraszamy do Sopotu: na spektakle i spotkania z twórcami, na żywo i online.',
       when: 'Termin',
       where: 'Miejsce',
+      admission: 'Wstęp',
+      free: 'wolny',
       provisional: 'termin do potwierdzenia',
       program: 'Zobacz program',
       online: 'Oglądaj online',
@@ -30,6 +32,8 @@ const t = isPl
       lead: 'For a quarter of a century Masska has brought theatres from Poland and abroad onto one stage. For the anniversary we invite you to Sopot: performances and meetings with the artists, live and online.',
       when: 'Dates',
       where: 'Venue',
+      admission: 'Admission',
+      free: 'free',
       provisional: 'dates to be confirmed',
       program: 'See the programme',
       online: 'Watch online',
@@ -71,6 +75,10 @@ const t = isPl
                         ))}
                     </dd>
                 </div>
+                <div>
+                    <dt>{t.admission}</dt>
+                    <dd>{t.free}</dd>
+                </div>
                 <div
                     class="countdown"
                     data-countdown
@@ -108,6 +116,7 @@ const t = isPl
                 width={edition.posterArtSize.width}
                 height={edition.posterArtSize.height}
                 decoding="async"
+                fetchpriority="high"
             />
             <!-- The candles on the hat are lit once the page opens -->
             <span class="flame flame--left" aria-hidden="true"></span>

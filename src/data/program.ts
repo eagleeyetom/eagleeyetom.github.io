@@ -129,6 +129,19 @@ export const entryCount = programDays.reduce((n, day) => n + day.sessions.reduce
 
 const schemaType = { film: 'ScreeningEvent', concert: 'MusicEvent', gala: 'Event' } as const;
 
+// What every event of the structured data carries besides its own name, date and place
+const eventImage = 'https://masska.org/assets/img/og-masska-2026.jpg';
+const eventOrganizer = { '@type': 'Organization', name: 'Stowarzyszenie Na Drodze Ekspresji', url: 'https://ekspresja.org' };
+
+/** Admission to the festival is free of charge: an offer of price 0 (search engines ask for one) */
+export const freeOffer = (url: string) => ({
+  '@type': 'Offer',
+  url,
+  price: '0',
+  priceCurrency: 'PLN',
+  availability: 'https://schema.org/InStock',
+});
+
 /** One schema.org Event per entry of the programme (for the festival's structured data) */
 export function performanceEvents(lang: Lang) {
   return programDays.flatMap((day) =>
@@ -137,6 +150,13 @@ export function performanceEvents(lang: Lang) {
       return session.entries.map((entry) => ({
         '@type': entry.kind ? schemaType[entry.kind] : 'TheaterEvent',
         name: entryName(entry, lang),
+        description: `${entryName(entry, lang)} · ${venue.name}, ${venue.city} · MASSKA ${edition.year}`,
+        image: eventImage,
+        organizer: eventOrganizer,
+        isAccessibleForFree: true,
+        offers: freeOffer(`https://masska.org/${lang}/program.html`),
+        // the ensembles perform; the film and the gala have no performing group
+        ...(entry.kind === 'film' || entry.kind === 'gala' ? {} : { performer: { '@type': 'PerformingGroup', name: words(entry.group, lang) } }),
         startDate: `${day.date}T${entry.time}:00+01:00`,
         ...(entry.end ? { endDate: `${day.date}T${entry.end}:00+01:00` } : {}),
         eventStatus: 'https://schema.org/EventScheduled',

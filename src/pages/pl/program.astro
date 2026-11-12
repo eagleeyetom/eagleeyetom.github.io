@@ -21,6 +21,7 @@ import { venues } from '../../data/program';
                 </div>
                 <div class="chip-row" role="list">
                     {edition.places.map((place) => <span class="chip" role="listitem">{place.when.pl} · {place.venue.shortName}</span>)}
+                    <span class="chip" role="listitem">Wstęp wolny</span>
                     <span class="chip" role="listitem">Spektakle, film i koncerty</span>
                     <span class="chip" role="listitem">Na żywo i online</span>
                 </div>
@@ -73,6 +74,10 @@ import { venues } from '../../data/program';
                 <aside class="info-panel" aria-label="Najważniejsze informacje praktyczne">
                     <h2>Kontakt organizacyjny</h2>
                     <dl>
+                        <div>
+                            <dt>Wstęp</dt>
+                            <dd>Wstęp wolny</dd>
+                        </div>
                         <div>
                             <dt>Pytania</dt>
                             <dd><a href="kontakt.html">Formularz kontaktowy</a></dd>

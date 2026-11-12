@@ -21,6 +21,7 @@ import { venues } from '../../data/program';
                 </div>
                 <div class="chip-row" role="list">
                     {edition.places.map((place) => <span class="chip" role="listitem">{place.when.en} · {place.venue.shortName}</span>)}
+                    <span class="chip" role="listitem">Free admission</span>
                     <span class="chip" role="listitem">Performances, film & concerts</span>
                     <span class="chip" role="listitem">Live and online</span>
                 </div>
@@ -73,6 +74,10 @@ import { venues } from '../../data/program';
                 <aside class="info-panel" aria-label="Key practical information">
                     <h2>Organizational contact</h2>
                     <dl>
+                        <div>
+                            <dt>Admission</dt>
+                            <dd>Free admission</dd>
+                        </div>
                         <div>
                             <dt>Questions and inquiries</dt>
                             <dd><a href="contact.html">Contact form</a></dd>
