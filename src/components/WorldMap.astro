@@ -77,7 +77,7 @@ const label =
                 class="worldmap__inner"
                 style={`transform: scale(${view.z}) translate(${-view.left}%, ${-view.top}%)`}
             >
-                <img class="worldmap__base" src="../assets/img/world-map.svg" alt="" width={vw} height={vh} decoding="async" />
+                <img class="worldmap__base" src="../assets/img/world-map.svg" alt="" width={vw} height={vh} loading="lazy" decoding="async" />
                 <svg class="worldmap__countries" viewBox={`${vx} ${vy} ${vw} ${vh}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
                     {highlighted.map((code) => <path d={countryPaths[code]}></path>)}
                 </svg>

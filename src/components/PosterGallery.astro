@@ -30,7 +30,9 @@ const isPl = lang === 'pl';
     </div>
 
     <ol class="poster-timeline" role="list" data-timeline tabindex="0" aria-labelledby="timeline-title">
-        {posterArchive.map((poster, index) => (
+        {/* All posters load lazily: the timeline sits far below the fold, and the browser fetches them
+            well before it scrolls into view; the box is reserved by aspect-ratio, so nothing jumps */}
+        {posterArchive.map((poster) => (
             <li class:list={["poster-item", { "is-current": poster.year === edition.year }]}>
                 <p class="poster-item__marker">
                     <span class="poster-item__year">{poster.year}</span>
@@ -43,7 +45,9 @@ const isPl = lang === 'pl';
                         <img
                             src={poster.src}
                             alt={isPl ? `Plakat ${poster.numeral} edycji MASSKA ${poster.year}` : `Poster of the ${poster.numeral} MASSKA edition, ${poster.year}`}
-                            loading={index < 6 ? "eager" : "lazy"}
+                            width="600"
+                            height="840"
+                            loading="lazy"
                             decoding="async"
                         />
                         <span class="poster-caption">{poster.numeral} · MASSKA {poster.year}</span>
