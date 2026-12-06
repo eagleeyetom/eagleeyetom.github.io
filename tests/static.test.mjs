@@ -304,7 +304,7 @@ test('the pages of the old site are redirected, www goes to the bare domain, and
 });
 
 test('the programme pages list every entry of the programme, in both languages, with no filler left', () => {
-  const expected = 26; // 4 + 4 + 5 + the gala + 6 + 6 entries, see src/data/program.ts
+  const expected = 27; // 4 + 4 + 5 + the gala + 6 + 7 entries, see src/data/program.ts
   for (const name of ['pl/program.html', 'en/program.html']) {
     const page = pages.get(join(DIST, ...name.split('/')));
     assert.equal((page.body.match(/<time class="program__time"/g) ?? []).length, expected, name);
@@ -314,7 +314,7 @@ test('the programme pages list every entry of the programme, in both languages, 
     assert.ok(festival.subEvent.every((e) => /^2026-11-1[3-8]T\d\d:\d\d:00\+01:00$/.test(e.startDate)), name);
   }
   const pl = pages.get(join(DIST, 'pl', 'program.html')).body;
-  for (const text of ['Dziadek', 'Amatorzy', 'Mamuszki 14', 'Toż/samość', 'Kto szuka, też błądzi', 'W kolejce… ale po co?']) assert.ok(pl.includes(text), text);
+  for (const text of ['Dziadek', 'Amatorzy', 'Mamuszki 14', 'Toż/samość', 'Kto szuka, też błądzi', 'W kolejce… ale po co?', 'Film 25 lat „Masski”']) assert.ok(pl.includes(text), text);
 });
 
 test('every event of the structured data has a description, an image, an organizer and a free offer; the performances their performer', () => {

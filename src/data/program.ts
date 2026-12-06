@@ -109,6 +109,7 @@ export const programDays: ProgramDay[] = [
         { time: '13:30', group: 'Teatr Cienie', show: 'Mojae' },
         { time: '14:30', group: 'Remont Pomp', note: { pl: 'koncert', en: 'concert' }, kind: 'concert' },
         { time: '17:00', group: 'Teatr Arlekin', show: 'W kolejce… ale po co?' },
+        { time: '18:30', group: { pl: 'Film 25 lat „Masski”', en: 'Film “25 years of Masska”' }, note: { pl: 'projekcja', en: 'screening' }, kind: 'film' },
       ],
     }],
   },
@@ -142,12 +143,22 @@ export const freeOffer = (url: string) => ({
   availability: 'https://schema.org/InStock',
 });
 
+// The programme gives start times only (except the gala). Search engines want an end for every event,
+// so it is estimated: the start of the next entry of the session (at most 90 minutes), or an hour after the last one.
+const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+const clock = (total: number) => `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+function estimatedEnd(entry: ProgramEntry, next?: ProgramEntry): string {
+  const start = minutes(entry.time);
+  const end = next && minutes(next.time) > start ? Math.min(minutes(next.time), start + 90) : start + 60;
+  return clock(Math.min(end, 24 * 60 - 1));
+}
+
 /** One schema.org Event per entry of the programme (for the festival's structured data) */
 export function performanceEvents(lang: Lang) {
   return programDays.flatMap((day) =>
     day.sessions.flatMap((session) => {
       const venue = venues[session.venue];
-      return session.entries.map((entry) => ({
+      return session.entries.map((entry, i) => ({
         '@type': entry.kind ? schemaType[entry.kind] : 'TheaterEvent',
         name: entryName(entry, lang),
         description: `${entryName(entry, lang)} · ${venue.name}, ${venue.city} · MASSKA ${edition.year}`,
@@ -158,7 +169,7 @@ export function performanceEvents(lang: Lang) {
         // the ensembles perform; the film and the gala have no performing group
         ...(entry.kind === 'film' || entry.kind === 'gala' ? {} : { performer: { '@type': 'PerformingGroup', name: words(entry.group, lang) } }),
         startDate: `${day.date}T${entry.time}:00+01:00`,
-        ...(entry.end ? { endDate: `${day.date}T${entry.end}:00+01:00` } : {}),
+        endDate: `${day.date}T${entry.end ?? estimatedEnd(entry, session.entries[i + 1])}:00+01:00`,
         eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         location: {
