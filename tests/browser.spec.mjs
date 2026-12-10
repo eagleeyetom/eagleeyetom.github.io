@@ -308,12 +308,12 @@ test.describe('online stage', () => {
   test('lists the performances and filters them by region', async ({ page }) => {
     await visitor(page);
     await page.goto('/pl/online.html');
-    await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(3);
+    await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(4);
     await expect(page.locator('[data-stage-filter]')).toHaveCount(1);
     await page.locator('[data-stage-filter] [data-region="americas"]').click();
     await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(1);
     await page.locator('[data-stage-filter] [data-region="all"]').click();
-    await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(3);
+    await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(4);
   });
 
   test('the performances start high on the page', async ({ page }) => {
@@ -334,7 +334,7 @@ test.describe('online stage', () => {
     await visitor(page);
     await page.goto('/pl/online.html');
     // the online stage and the ensembles coming to Sopot
-    await expect(page.getByRole('img', { name: /Kraje uczestniczące:.*Armenia.*Kolumbia.*Węgry.*Polska/ })).toBeVisible();
+    await expect(page.getByRole('img', { name: /Kraje uczestniczące:.*Armenia.*Kolumbia.*Polska.*Węgry/ })).toBeVisible();
     await expect(page.locator('.flag-wall li')).toHaveText(['Armenia', 'Kolumbia', 'Polska', 'Węgry']);
   });
 });
