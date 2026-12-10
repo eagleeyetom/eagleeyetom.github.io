@@ -10,9 +10,10 @@ lon: 17.674
 badgeText: "Poland · Theatre and multimedia project"
 genre: "Theatre and multimedia project"
 duration: "40 minutes"
-subtitles: "None"
+subtitles: "PL / EN"
 city: "Odolanów, Poland"
 language: "Polish"
+accessibility: "Polish and English subtitles in the player (CC)"
 videoYtId: "6OM2DncZW08"
 recordingUrl: "https://youtu.be/6OM2DncZW08"
 videoTitle: "Szeptobajanie – “Po prostu” Theatre Group"
@@ -36,7 +37,7 @@ synopsis: |
   <p><strong>Szeptobajanie</strong> (“Whispered Tales”) is a story woven from separate histories, words and images… whispered among the reeds that hide the mysterious ponds of the Barycz Valley… full of tenderness, delicacy and wonder… full of birds arriving and departing… full of searching.</p>
 aboutShow: |
   <p>A theatre and multimedia project in which the actors' play is interwoven with projected film footage. An old door on wheels, an old chair and a birdcage stand on stage, while arrangements of reeds and bird puppets carry the audience to the ponds of the Barycz Valley.</p>
-  <p>The performance is in Polish and runs about 40 minutes.</p>
+  <p>The performance is in Polish and runs about 40 minutes. Polish and English subtitles can be switched on in the YouTube player via the “CC” button.</p>
 about: |
   <p>The <strong>“Po prostu”</strong> (“Simply”) theatre group has worked since 2001 at the Community Self-Help Centre (Środowiskowy Dom Samopomocy) in Odolanów, Poland. Its members are people with disabilities who attend the centre and prepare their performances during therapy sessions.</p>
 history: |

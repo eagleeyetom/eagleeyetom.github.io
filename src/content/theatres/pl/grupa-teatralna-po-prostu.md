@@ -10,9 +10,10 @@ lon: 17.674
 badgeText: "Polska · Projekt teatralno-multimedialny"
 genre: "Projekt teatralno-multimedialny"
 duration: "40 minut"
-subtitles: "Brak"
+subtitles: "PL / EN"
 city: "Odolanów, Polska"
 language: "polski"
+accessibility: "Polskie i angielskie napisy do włączenia w odtwarzaczu (CC)"
 videoYtId: "6OM2DncZW08"
 recordingUrl: "https://youtu.be/6OM2DncZW08"
 videoTitle: "Szeptobajanie – Grupa teatralna „Po prostu”"
@@ -36,7 +37,7 @@ synopsis: |
   <p><strong>Szeptobajanie</strong> to opowieść utkana z odrębnych historii, słów i obrazów… szeptana wśród trzcin ukrywających tajemnicze stawy Doliny Baryczy… pełna czułości, delikatności i zachwytów… pełna przylotów i odlotów ptaków… pełna poszukiwań.</p>
 aboutShow: |
   <p>Projekt teatralno-multimedialny, w którym gra aktorów przeplata się z projekcjami nagrań filmowych. Na scenie stoją przesuwane na kółkach stare drzwi, stare krzesło i ptasia klatka, a kompozycje trzcin i lalki-ptaki przenoszą widzów nad stawy Doliny Baryczy.</p>
-  <p>Spektakl jest grany po polsku i trwa około 40 minut.</p>
+  <p>Spektakl jest grany po polsku i trwa około 40 minut. Polskie i angielskie napisy można włączyć w odtwarzaczu YouTube przyciskiem „CC”.</p>
 about: |
   <p>Grupa teatralna <strong>„Po prostu”</strong> działa od 2001 roku w Środowiskowym Domu Samopomocy w Odolanowie. Tworzą ją osoby z niepełnosprawnością – uczestnicy Ośrodka, którzy swoje występy przygotowują podczas zajęć terapeutycznych.</p>
 history: |
