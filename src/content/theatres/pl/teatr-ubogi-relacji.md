@@ -33,10 +33,8 @@ credits:
       value: "Jacek Spica"
     - label: "Prowadzenie"
       value: "Jacek Spica i Paulina Lewandowska"
-    - label: "Placówka"
-      value: "Środowiskowy Dom Samopomocy typu B w Sopocie"
-    - label: "Organizacja prowadząca"
-      value: "PZW PKPS (Polski Komitet Pomocy Społecznej)"
+    - label: "Reżyseria"
+      value: "Jacek Spica i Paulina Lewandowska"
     - label: "Rezydencja artystyczna"
       value: "Teatr Atelier w Sopocie (od 2024 roku)"
 synopsis: |
@@ -44,7 +42,6 @@ synopsis: |
 aboutShow: |
   <p>Spektakl stworzony specjalnie na Międzynarodowy Dzień Teatru 2026. To zbiór najważniejszych wątków, które uwypuklają się w dotychczasowych naszych spektaklach, a są ciągle żywe w przeżyciach naszych aktorów. Jest owocem kolejnego roku rezydentury artystycznej w Teatrze Atelier.</p>
   <p>To jedyny spektakl, w którym nasi aktorzy występują w ubraniach z nazwą naszego teatru. Dlaczego? Bo identyfikują się ze sobą nawzajem w grupie, którą tworzą, jako artyści świętujący Międzynarodowy Dzień Teatru.</p>
-  <p>Pokaz spektaklu poprzedziło odczytanie orędzia na Międzynarodowy Dzień Teatru 2026.</p>
   <p>Spektakl trwa około 36 minut. Polskie i angielskie napisy można włączyć w odtwarzaczu YouTube przyciskiem „CC”.</p>
 about: |
   <p><strong>Teatr Ubogi Relacji</strong> działa nieprzerwanie od 1994 roku przy Środowiskowym Domu Samopomocy typu B w Sopocie, prowadzonym przez PZW PKPS (Polski Komitet Pomocy Społecznej). Jest jednym z najstarszych i najbardziej szanowanych teatrów integracyjnych w Polsce, poświęconym osobom z niepełnosprawnością intelektualną.</p>
