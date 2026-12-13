@@ -31,8 +31,6 @@ credits:
   items:
     - label: "Founder"
       value: "Jacek Spica"
-    - label: "Led by"
-      value: "Jacek Spica and Paulina Lewandowska"
     - label: "Directed by"
       value: "Jacek Spica and Paulina Lewandowska"
     - label: "Artistic residency"

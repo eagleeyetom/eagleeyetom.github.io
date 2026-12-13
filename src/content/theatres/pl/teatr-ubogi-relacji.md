@@ -31,8 +31,6 @@ credits:
   items:
     - label: "Założyciel"
       value: "Jacek Spica"
-    - label: "Prowadzenie"
-      value: "Jacek Spica i Paulina Lewandowska"
     - label: "Reżyseria"
       value: "Jacek Spica i Paulina Lewandowska"
     - label: "Rezydencja artystyczna"
