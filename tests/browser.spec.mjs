@@ -308,12 +308,12 @@ test.describe('online stage', () => {
   test('lists the performances and filters them by region', async ({ page }) => {
     await visitor(page);
     await page.goto('/pl/online.html');
-    await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(4);
+    await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(5);
     await expect(page.locator('[data-stage-filter]')).toHaveCount(1);
     await page.locator('[data-stage-filter] [data-region="americas"]').click();
     await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(1);
     await page.locator('[data-stage-filter] [data-region="all"]').click();
-    await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(4);
+    await expect(page.locator('.stage-card:not([hidden])')).toHaveCount(5);
   });
 
   test('the performances start high on the page', async ({ page }) => {
